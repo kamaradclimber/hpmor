@@ -1,0 +1,44 @@
+{
+    "chapter_range": [65, 122],
+    "checks": {
+        "guillemets_balance": true,
+        "vouvoiement": true,
+        "anglicismes": true,
+        "register_words": true,
+        "elision_h": true,
+        "grammalecte_hint": true
+    },
+    "vouvoiement_markers": {
+        "vous_form": ["\\bvous\\b", "\\bvos\\b", "\\bvotre\\b", "\\bavez\\b", "\\bêtes\\b", "\\bétiez\\b"],
+        "tu_form": ["\\btu\\b", "\\btoi\\b", "\\bton\\b", "\\bta\\b", "\\btes\\b"]
+    },
+    "register_words": {
+        "ok": ["\\bok\\b"],
+        "ouais": ["\\bouais\\b"],
+        "oui": ["\\boui\\b"],
+        "non": ["\\bnon\\b"],
+        "hein": ["\\bhein\\b"],
+        "voilà/voila": ["\\bvoilà\\b", "\\bvoila\\b"],
+        "eh bien": ["\\beh bien\\b"]
+    },
+    "anglicismes": {
+        "\\bOk\\b": "registre anglo-américain 'OK' — harmoniser (d'accord / très bien / parfait selon le personnage)",
+        "\\bOuais\\b": "interjection anglo-américaine 'Ouais' — harmoniser avec le registre du personnage",
+        "\\bAnyway\\b": "anglicisme 'Anyway' (de toute façon / en tout cas)",
+        "\\bActually\\b": "anglicisme 'Actually' (en fait / à vrai dire)",
+        "\\bReally\\b": "interjection à vérifier (Really? = vraiment ? / tu plaisantes ?)",
+        "\\bwhatever\\b": "anglicisme 'whatever' (peu importe / n'importe quoi)",
+        "sustentation": "terme technique discutable — 'portance' souvent préférable",
+        "\\bcute\\b": "anglicisme 'cute' (mignon / adorable)",
+        "\\bscary\\b": "anglicisme 'scary' (effrayant / qui fait peur)"
+    },
+    "elision_h_terms": ["Hermione"],
+    "fixes": {
+        "elision_h": true,
+        "nbsp_before_punctuation": true,
+        "guillemet_nbsp": true,
+        "trailing_whitespace": true,
+        "double_space": false
+    },
+    "grammalecte_terms": ["\\bc'est à dire\\b", "\\bsi il\\b", "\\bsi elle\\b", "\\bquelques un\\b", "\\bquatre quatres\\b", "\\bquatre vérités\\b"]
+}
