@@ -5,6 +5,7 @@
 *.aux
 *.bbl
 *.blg
+*.build.log
 *.dvi
 *.fdb_latexmk
 *.fls
