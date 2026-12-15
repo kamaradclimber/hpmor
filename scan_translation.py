@@ -67,6 +67,10 @@ DEFAULTS = {
         "guillemet_nbsp": True,
         "trailing_whitespace": True,
         "double_space": False,
+        "dialogue_dash": True,
+        "auxiliary_participle": True,
+        "mangemort_plural": True,
+        "common_typos": True,
     },
 }
 
@@ -204,6 +208,69 @@ def build_fix_rules(cfg: dict) -> list:
             re.compile(r"(?<=\S) {2,}(?=\S)"),
             " ",
         ))
+    if fx.get("dialogue_dash"):
+        rules.append(("dialogue_dash_missing", re.compile(r"^---(?=\S)"), "--- "))
+        rules.append(("dialogue_dash_multi", re.compile(r"^--- {2,}"), "--- "))
+    if fx.get("auxiliary_participle"):
+        aux = r"\b(n'|qu')?(a|avait|avaient|ont|as|ai|avez|avons)"
+        rules.append((
+            "eu_cesse",
+            re.compile(aux + r"\s+eu\s+cesse\s+de\b"),
+            r"\1\2 eu de cesse de",
+        ))
+        rules.append((
+            "cesse",
+            re.compile(aux + r"\s+cesse\b"),
+            r"\1\2 cessé",
+        ))
+        rules.append((
+            "rit",
+            re.compile(aux + r"\s+rit\b"),
+            r"\1\2 ri",
+        ))
+        rules.append((
+            "eut",
+            re.compile(aux + r"\s+eut\b"),
+            r"\1\2 eu",
+        ))
+    if fx.get("mangemort_plural"):
+        rules.append((
+            "mangemort_det",
+            re.compile(
+                r"\b(les|des|aux|ces|mes|tes|ses|nos|vos|leurs|plusieurs|quelques|autres)"
+                r"\s+Mangemort\b"
+            ),
+            r"\1 Mangemorts",
+        ))
+        rules.append((
+            "mangemort_verb",
+            re.compile(r"\bMangemort\b(?=\s+(?:ont|avaient|étaient|sont|envoyés))"),
+            "Mangemorts",
+        ))
+        rules.append((
+            "mangemort_de",
+            re.compile(r"\b(de)\s+Mangemort\b(?=\s+(?:avaient|ont|étaient|sont))"),
+            r"\1 Mangemorts",
+        ))
+    if fx.get("common_typos"):
+        rules.extend([
+            ("est_ce_que", re.compile(
+                r"((?:^|[.!?]\s+|«~|« |---\s+|--\s+))est ce que"
+            ), r"\1est-ce que"),
+            ("quand_a", re.compile(r"\bquand\s+à\b"), "quant à"),
+            ("peut_importe", re.compile(r"\bPeut\s+importe\b"), "Peu importe"),
+            ("peut_importe", re.compile(r"\bpeut\s+importe\b"), "peu importe"),
+            ("voir_meme", re.compile(r"\bvoir\s+même\b"), "voire même"),
+            ("legèlement", re.compile(r"\blégèlement\b"), "légèrement"),
+            ("differencee", re.compile(r"\bdifférencee\b"), "différence"),
+            ("vuede", re.compile(r"\bvuede\b"), "vue de"),
+            ("quelqu_un_chose", re.compile(r"\bquelqu['’]un chose\b"), "quelque chose"),
+            ("lune_une_contre", re.compile(r"\bl'une une contre\b"), "l'une contre"),
+            ("meme_en_en", re.compile(r"\bmême en en parlant\b"), "même en parlant"),
+            ("grattes_ciels", re.compile(r"\bgrattes-ciels\b"), "gratte-ciels"),
+            ("demie_heure", re.compile(r"\bdemie-heure\b"), "demi-heure"),
+            ("tous_faces_a", re.compile(r"\btous faces à\b"), "tous face à"),
+        ])
     return rules
 
 

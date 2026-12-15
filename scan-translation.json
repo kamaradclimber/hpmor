@@ -38,7 +38,11 @@
         "nbsp_before_punctuation": true,
         "guillemet_nbsp": true,
         "trailing_whitespace": true,
-        "double_space": false
+        "double_space": false,
+        "dialogue_dash": true,
+        "auxiliary_participle": true,
+        "mangemort_plural": true,
+        "common_typos": true
     },
     "grammalecte_terms": ["\\bc'est à dire\\b", "\\bsi il\\b", "\\bsi elle\\b", "\\bquelques un\\b", "\\bquatre quatres\\b", "\\bquatre vérités\\b"]
 }
