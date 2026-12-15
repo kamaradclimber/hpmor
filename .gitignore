@@ -35,5 +35,6 @@
 *.tdo
 hp-*.pdf
 hpmor-*.pdf
+!custom_covers/*.pdf
 hpmor.pdf
 hpmor*.zip
